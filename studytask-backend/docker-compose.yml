@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    container_name: studytask-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////data/studytask.db
+    volumes:
+      - studytask-data:/data
+
+volumes:
+  studytask-data:
